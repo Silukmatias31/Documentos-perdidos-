@@ -21,7 +21,7 @@ export const DOCUMENT_TYPES = [
   'vehicle_registration',
   'work_badge',
   'military_card',
-] as const;
+];
 export type DocumentType = (typeof DOCUMENT_TYPES)[number];
 
 type Dict = {
