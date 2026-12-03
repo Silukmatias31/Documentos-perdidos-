@@ -1,4 +1,4 @@
-export const LANGUAGES = ['es', 'en', 'pt', 'fr', 'it'];
+ @export const LANGUAGES = ['es', 'en', 'pt', 'fr', 'it'];
 export type Lang = (typeof LANGUAGES)[number];
 
 export const LANGUAGE_NAMES: Record<Lang, string> = {
