@@ -145,6 +145,5 @@ export default function OtpScreen({ email, onBack }: OtpScreenProps) {
           {cooldown > 0 ? `${t.resendCode} (${cooldown})` : t.resendCode}
         </button>
       </div>
-    </s>
   );
 }
