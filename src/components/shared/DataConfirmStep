@@ -1,11 +1,12 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 
-export interface DataConfirmValue {
+interface DataConfirmValue {
   documentType: string | null;
   holderName: string;
   documentNumber: string;
 }
+
 
 interface DataConfirmStepProps {
   value: DataConfirmValue;
