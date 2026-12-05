@@ -2,7 +2,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import { DocumentType } from '@/i18n/translations';
 
-export interface DataConfirmValue {
+interface DataConfirmValue {
   documentType: DocumentType | null;
   holderName: string;
   documentNumber: string;
