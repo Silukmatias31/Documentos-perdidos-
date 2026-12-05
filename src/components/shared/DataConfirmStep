@@ -1,9 +1,8 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
-import type { DocumentType } from '@/i18n/translations';
 
 export interface DataConfirmValue {
-  documentType: DocumentType | null;
+  documentType: string | null;
   holderName: string;
   documentNumber: string;
 }
@@ -34,7 +33,9 @@ export default function DataConfirmStep({
         <div className="flex justify-between gap-4 px-5 py-3">
           <dt className="text-ink-400">{t.docType}</dt>
           <dd className="text-right font-medium text-ink-100">
-            {value.documentType ? t.docTypes[value.documentType] : '-'}
+            {value.documentType
+              ? (t.docTypes as Record<string, string>)?.[value.documentType] ?? value.documentType
+              : '-'}
           </dd>
         </div>
         <div className="flex justify-between gap-4 px-5 py-3">
