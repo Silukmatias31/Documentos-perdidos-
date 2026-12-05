@@ -1,7 +1,12 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 
-type DataConfirmProps = {
+export default function DataConfirmStep({
+  value,
+  onEdit,
+  onNext,
+  nextLabel,
+}: {
   value: {
     documentType: string | null;
     holderName: string;
@@ -10,14 +15,7 @@ type DataConfirmProps = {
   onEdit: () => void;
   onNext: () => void;
   nextLabel: string;
-};
-
-export default function DataConfirmStep({
-  value,
-  onEdit,
-  onNext,
-  nextLabel,
-}: DataConfirmProps) {
+}) {
   const { t } = useSettings();
 
   return (
