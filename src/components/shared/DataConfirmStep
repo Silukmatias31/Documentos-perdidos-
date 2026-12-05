@@ -1,8 +1,8 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
-import { DocumentType } from '@/i18n/translations';
+import type { DocumentType } from '@/i18n/translations';
 
-interface DataConfirmValue {
+export interface DataConfirmValue {
   documentType: DocumentType | null;
   holderName: string;
   documentNumber: string;
@@ -15,8 +15,14 @@ interface DataConfirmStepProps {
   nextLabel: string;
 }
 
-export default function DataConfirmStep({ value, onEdit, onNext, nextLabel }: DataConfirmStepProps) {
+export default function DataConfirmStep({
+  value,
+  onEdit,
+  onNext,
+  nextLabel,
+}: DataConfirmStepProps) {
   const { t } = useSettings();
+
   return (
     <div className="animate-fade-up space-y-6">
       <div>
