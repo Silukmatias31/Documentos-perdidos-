@@ -1,46 +1,26 @@
-import { CheckCircle2 } from 'lucide-react';
-import { useSettings } from '@/hooks/useSettings';
-
 export default function DataConfirmStep({
   value,
   onEdit,
   onNext,
   nextLabel,
 }) {
-  const { t } = useSettings();
-
   return (
-    <div className="animate-fade-up space-y-6">
+    <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-ink-50">{t.searchConfirmTitle}</h2>
-        <p className="mt-2 text-sm text-ink-300">{t.searchConfirmText}</p>
+        <h2 className="text-xl font-bold">{nextLabel}</h2>
       </div>
 
-      <dl className="card divide-y divide-ink-800 text-sm">
-        <div className="flex justify-between gap-4 px-5 py-3">
-          <dt className="text-ink-400">{t.docType}</dt>
-          <dd className="text-right font-medium text-ink-100">
-            {value?.documentType ? t.docTypes?.[value.documentType] ?? value.documentType : '-'}
-          </dd>
-        </div>
-        <div className="flex justify-between gap-4 px-5 py-3">
-          <dt className="text-ink-400">{t.holderNameLabel}</dt>
-          <dd className="text-right font-medium text-ink-100">{value?.holderName?.trim() ?? ''}</dd>
-        </div>
-        <div className="flex justify-between gap-4 px-5 py-3">
-          <dt className="text-ink-400">{t.documentNumberLabel}</dt>
-          <dd className="text-right font-medium text-ink-100">
-            {value?.documentNumber?.trim() ?? ''}
-          </dd>
-        </div>
-      </dl>
+      <div className="space-y-2 text-sm">
+        <div>{value?.documentType ?? '-'}</div>
+        <div>{value?.holderName ?? ''}</div>
+        <div>{value?.documentNumber ?? ''}</div>
+      </div>
 
-      <div className="grid grid-cols-[auto_1fr] gap-3">
-        <button type="button" onClick={onEdit} className="btn-ghost">
-          {t.modifyData}
+      <div className="flex gap-3">
+        <button type="button" onClick={onEdit}>
+          Editar
         </button>
-        <button type="button" onClick={onNext} className="btn-primary">
-          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+        <button type="button" onClick={onNext}>
           {nextLabel}
         </button>
       </div>
