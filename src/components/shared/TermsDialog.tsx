@@ -1,4 +1,7 @@
-'@/i18n/terms';
+import { useEffect, useRef } from 'react';
+import { X } from 'lucide-react';
+import { useSettings } from '@/hooks/useSettings';
+import { TERMS } from '@/i18n/terms';
 
 interface TermsDialogProps {
   open: boolean;
